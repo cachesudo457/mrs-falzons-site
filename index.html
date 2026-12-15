@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0}</style>
+<title>Thank you, Mrs Falzon</title>
+<meta name="claude:search" content="A thank-you page for Mrs Falzon from two students, Sammy and Newsha, thanking them for the learning, Banqer and the times table challenge. Warm cream background, white rounded cards, a short note and a report card with A+ marks. Also known as a teacher appreciation card or end of year thank you note.">
+<style>
+  /* Layout: narrow column of white rounded cards on cream. Bold title, muted subtitle, then cream pill rows and sage pill buttons. */
+  :root {
+    --bg: #f8f4eb;
+    --card: #ffffff;
+    --border: #eee3cf;
+    --field: #f8f3ea;
+    --text: #3b3731;
+    --muted: #7d766b;
+    --sage: #7f9e79;
+    --on-sage: #ffffff;
+    --sage-ink: #5d7a58;
+    --sage-tint: #e4ecdd;
+    --star: #d9a21b;
+    --snack: #3b3731;
+    --on-snack: #f8f4eb;
+    color-scheme: light;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 80px;
+  }
+  .wrap { max-width: 35rem; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px 21px 21px;
+  }
+  .card h1, .card h2 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 700; }
+  .card h1 { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  .sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .card .body { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .card .body p { margin: 0; max-width: 32rem; }
+  .sign { color: var(--muted); font-weight: 600; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; }
+  .top > div:first-child { min-width: 0; }
+  .face { flex: none; font-size: 24px; line-height: 1; color: var(--sage-ink); white-space: nowrap; }
+
+  /* Rows styled like the cream input fields */
+  .rows { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .rows li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 6px 8px 6px 16px;
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .rows .text { min-width: 0; line-height: 1.35; }
+  .mark {
+    flex: none;
+    border-radius: 999px;
+    background: var(--sage-tint);
+    color: var(--sage-ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+  }
+
+  .btn {
+    appearance: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--sage);
+    background: var(--sage);
+    color: var(--on-sage);
+    white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { filter: brightness(0.94); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .btn[disabled] { opacity: 0.45; cursor: default; filter: none; }
+  .btn.ghost { background: var(--card); border-color: var(--border); color: var(--sage-ink); }
+
+  /* Clicker game */
+  .stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 0 6px; user-select: none; -webkit-user-select: none; }
+  .clicker {
+    appearance: none;
+    cursor: pointer;
+    width: 148px; height: 148px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--field);
+    color: var(--sage-ink);
+    font: inherit;
+    font-size: 26px;
+    white-space: nowrap;
+    box-shadow: 0 6px 0 var(--border);
+    transition: transform 0.06s ease, box-shadow 0.06s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .clicker:active, .clicker.down { transform: translateY(4px); box-shadow: 0 2px 0 var(--border); }
+  .clicker:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+  .score { margin-top: 12px; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .rate { color: var(--muted); font-size: 13px; }
+  .pop {
+    position: absolute;
+    pointer-events: none;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--sage-ink);
+    transform: translate(-50%, -50%);
+    animation: floatup 0.8s ease-out forwards;
+  }
+  @keyframes floatup { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -60px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pop { animation: none; opacity: 0; }
+    .clicker { transition: none; }
+  }
+
+  .surprise {
+    margin-top: 14px;
+    padding: 20px 18px;
+    border-radius: 20px;
+    background: var(--sage-tint);
+    color: var(--sage-ink);
+    text-align: center;
+  }
+  .surprise.pop-in { animation: popin 0.5s ease-out; }
+  .surprise .big { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+  .surprise p { margin: 6px 0 0; font-size: 16px; }
+  .surprise .cat { display: block; width: 100%; max-width: 320px; height: auto; margin: 16px auto 0; border-radius: 16px; image-rendering: pixelated; }
+  .surprise .restart { margin-top: 14px; }
+  .surprise .from { font-size: 13px; opacity: 0.85; }
+  @keyframes popin { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .surprise.pop-in { animation: none; } }
+
+  /* Big screens (classroom boards): two columns, whole page scaled up so it fits without scrolling */
+  @media (min-width: 1100px) {
+    body { padding-block: 24px 24px; }
+    .wrap { max-width: 70rem; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 14px; grid-template-rows: auto auto 1fr auto; }
+    .wrap > * { min-width: 0; }
+    .wrap > :nth-child(1) { grid-column: 1 / -1; }
+    .wrap > :nth-child(2) { grid-column: 1; grid-row: 2; }
+    .wrap > :nth-child(3) { grid-column: 1; grid-row: 3; }
+    .wrap > :nth-child(4) { grid-column: 2; grid-row: 2 / span 2; }
+    .wrap > :nth-child(5) { grid-column: 1 / -1; grid-row: 4; }
+  }
+  @media (min-width: 1100px) {
+    .surprise { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; align-items: center; text-align: left; padding: 18px 20px; }
+    .surprise > * { grid-column: 1; }
+    .surprise .cat { grid-column: 2; grid-row: 1 / span 4; width: 240px; max-width: 240px; margin: 0; }
+    .surprise .restart { justify-self: start; }
+  }
+  @media (min-width: 1500px) { .wrap { zoom: 1.3; } }
+  @media (min-width: 1700px) { .wrap { zoom: 1.4; } }
+  @media (min-width: 2500px) { .wrap { zoom: 2.6; } }
+
+  .closing { text-align: center; color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+
+</style>
+
+<div class="wrap">
+  <section class="card top">
+    <div>
+      <h1>Thank you, Mrs Falzon.</h1>
+      <p class="sub">From Sammy and Newsha, term 4.</p>
+    </div>
+    <div class="face" aria-hidden="true">(&#8978;&#9661;&#8978;)&#9734;</div>
+  </section>
+
+  <section class="card">
+    <h2>A note for you</h2>
+    <p class="sub">A few words from us.</p>
+    <div class="body">
+      <p>Thank you for all the amazing learning you gave us this term. Banqer was very helpful, and so was the times table challenge.</p>
+      <p>You are kind and amazing, and we really appreciate everything you did for us.</p>
+      <p class="sign">From Sammy and Newsha</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Report card</h2>
+    <p class="sub">Marked by Sammy and Newsha, term 4.</p>
+    <ul class="rows">
+      <li><span class="text">Banqer!</span><span class="mark">A+</span></li>
+      <li><span class="text">The times table challenge!</span><span class="mark">A+</span></li>
+      <li><span class="text">All the amazing learning!</span><span class="mark">A+</span></li>
+      <li><span class="text">Being kind!</span><span class="mark">A+</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Clicker</h2>
+    <p class="sub">Tap the face and get to 30 points for a surprise!</p>
+    <div class="stage" id="stage">
+      <button class="clicker" id="clicker" type="button" aria-label="Get a point">(&#8978;&#9661;&#8978;)&#9734;</button>
+      <div class="score" id="score">0</div>
+      <div class="rate" id="rate">points</div>
+    </div>
+    <div class="surprise" id="surprise" hidden>
+      <div class="big">Happy holidays!</div>
+      <p>Thank you for teaching us.</p>
+      <p class="from">From Sammy and Newsha</p>
+      <img class="cat" src="cat.gif" width="476" height="333" alt="Pixel art of a white cat lying down with its paws out">
+      <button class="btn restart" id="restart" type="button">Restart</button>
+    </div>
+  </section>
+
+  <p class="closing">Enjoy the holidays. You've earned them.</p>
+</div>
+
+<script>
+  (function () {
+    var KEY = "thankyou-clicker-v2";
+    var points = 0;
+    try { points = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) {}
+    var stage = document.getElementById("stage");
+    var clicker = document.getElementById("clicker");
+    var scoreEl = document.getElementById("score");
+    var rateEl = document.getElementById("rate");
+    var surprise = document.getElementById("surprise");
+    var GOAL = 30;
+    var shown = false;
+    var nf = new Intl.NumberFormat("en");
+
+    function render() {
+      scoreEl.textContent = nf.format(points);
+      if (points >= GOAL) {
+        rateEl.textContent = "points";
+        if (!shown) { surprise.hidden = false; surprise.classList.add("pop-in"); shown = true; }
+      } else {
+        rateEl.textContent = "points (30 for a surprise!)";
+      }
+    }
+    function save() { try { localStorage.setItem(KEY, String(points)); } catch (e) {} }
+
+    function popup(x, y) {
+      var p = document.createElement("span");
+      p.className = "pop";
+      p.textContent = "+1";
+      p.style.left = "calc(50% + " + x + "px)";
+      p.style.top = y + "px";
+      stage.appendChild(p);
+      setTimeout(function () { if (p.parentNode) { p.parentNode.removeChild(p); } }, 850);
+    }
+
+    clicker.addEventListener("click", function (e) {
+      points += 1;
+      popup(Math.round(Math.random() * 60 - 30), 34);
+      render();
+      save();
+    });
+
+    if (points >= GOAL) { shown = true; surprise.hidden = false; }
+    document.getElementById("restart").addEventListener("click", function () {
+      points = 0;
+      shown = false;
+      surprise.classList.remove("pop-in");
+      surprise.hidden = true;
+      render();
+      save();
+      clicker.focus();
+    });
+
+    render();
+  })();
+</script>
+
+</body>
+</html>
